@@ -1,6 +1,6 @@
 import { siteConfig, hubs } from "@/lib/site-config";
 import ReserveButton from "@/components/ReserveButton";
-import HeroAnimation from "@/components/HeroAnimation";
+import DollyWipe from "@/components/DollyWipe";
 
 export default function Hero() {
   return (
@@ -35,9 +35,10 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Animated tote stack — brand master tote, CSS keyframes, still frame for reduced motion */}
-        <div className="mx-auto w-full max-w-sm">
-          <HeroAnimation />
+        {/* Dolly rolls through and swaps the words. Under the buttons on phones, right column on desktop.
+            Previous art (HeroAnimation) kept in components/ in case we switch back. */}
+        <div className="-mt-4 w-full md:mt-0">
+          <DollyWipe />
         </div>
       </div>
     </section>
