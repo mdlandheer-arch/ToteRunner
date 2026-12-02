@@ -24,10 +24,10 @@ export default function Reviews() {
         >
           {reviews.map((r) => (
             <div key={`${r.name}-${r.text}`} className={`card-layer mr-2 mb-2${reviews.length > 1 ? " review-item" : ""}`}>
-            <figure className="rounded-lg border border-crate bg-paper p-6">
+            <figure className="flex h-full flex-col rounded-lg border border-crate bg-paper p-6">
               <Stars rating={r.rating} />
               <blockquote className="mt-3 text-ink/90">&ldquo;{r.text}&rdquo;</blockquote>
-              <figcaption className="mt-4 text-sm text-ink/70">
+              <figcaption className="mt-auto pt-4 text-sm text-ink/70">
                 <span className="font-semibold text-ink">{r.name}</span>, {r.town}, {r.package},{" "}
                 {r.url ? (
                   <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline">

@@ -73,6 +73,15 @@ export const siteConfig = {
       source: "Google review",
       url: "",
     },
+    {
+      name: "Lanae D.",
+      town: "Hudsonville",
+      package: "2BR (25 totes)",
+      rating: 5,
+      text: "We had a great experience using Tote Runner for our recent move! It made the whole process so much easier and less stressful. No fussing with finding, buying, or breaking down moving boxes. They dropped the totes right at our doorstep and picked them up when we were finished. Such a simple way to make moving less stressful. Highly recommend!",
+      source: "Google review",
+      url: "https://share.google/j5sXAzyZJvGlEjLXg",
+    },
   ] as { name: string; town: string; package: string; rating: number; text: string; source: string; url?: string }[],
   // Referral terms. The agent is NOT paid. A client referred by a participating
   // agent gets this percent off the base package price (applied by hand when
