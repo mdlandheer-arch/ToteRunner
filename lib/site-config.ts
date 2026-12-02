@@ -71,7 +71,7 @@ export const siteConfig = {
       rating: 5,
       text: "Great experience! Brand-new totes, delivered on time and picked up on time. I would do this again!",
       source: "Google review",
-      url: "",
+      url: "https://share.google/k8dTK15CVF4tHGtbA",
     },
     {
       name: "Lanae D.",
