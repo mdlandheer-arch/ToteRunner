@@ -79,13 +79,18 @@ export default function CustomPackageBuilder() {
                   : `Largest build is ${customPackage.maxTotes} totes.`}
               </p>
             )}
-            <div className="relative mt-3 h-7">
-              <div aria-hidden="true" className="absolute inset-x-0 top-2 h-3 rounded-r-md rounded-l-sm" style={{ background: "color-mix(in srgb, var(--ink) 13%, transparent)" }} />
+            {/* Track: filled part, a gap around the thumb, the unfilled part, and a dot marking the max. */}
+            <div
+              className="relative mt-3 h-7"
+              style={{ "--thumb-x": `calc(5px + (100% - 10px) * ${(totes - customPackage.minTotes) / (customPackage.maxTotes - customPackage.minTotes)})` } as React.CSSProperties}
+            >
+              <div aria-hidden="true" className="absolute right-0 top-2 h-3 rounded-l-sm rounded-r-md" style={{ left: "calc(var(--thumb-x) + 9px)", background: "color-mix(in srgb, var(--ink) 13%, transparent)" }} />
+              <div aria-hidden="true" className="absolute right-1 top-3 h-1 w-1 rounded-full bg-crate" />
               <div
                 aria-hidden="true"
                 className="absolute left-0 top-2 h-3 rounded-l-md rounded-r-sm bg-crate"
                 style={{
-                  width: `calc(5px + (100% - 10px) * ${(totes - customPackage.minTotes) / (customPackage.maxTotes - customPackage.minTotes)})`,
+                  width: "max(0px, calc(var(--thumb-x) - 9px))",
                   borderBottom: "2px solid color-mix(in srgb, var(--crate-green) 55%, var(--ink))",
                 }}
               />

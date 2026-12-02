@@ -383,3 +383,15 @@ input:checked + .ck-box path { stroke-dashoffset: 0; }
 @keyframes ck-pop { 50% { transform: scale(1.15); } }
 @keyframes roll-up { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes roll-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Header slims as you scroll the first 100px (scroll-driven animation, no JS).
+   Browsers without animation-timeline keep the full header. Logo never goes
+   below 1.75rem tall (about 122px wide; brand minimum is 120px). Buttons keep min-h-11. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header .header-row { animation: header-slim linear both; animation-timeline: scroll(root); animation-range: 0 100px; }
+    .site-header .header-logo { animation: header-logo linear both; animation-timeline: scroll(root); animation-range: 0 100px; }
+  }
+}
+@keyframes header-slim { to { padding-top: 0.375rem; padding-bottom: 0.375rem; } }
+@keyframes header-logo { to { height: 1.75rem; } }

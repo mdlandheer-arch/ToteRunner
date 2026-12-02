@@ -5,10 +5,10 @@ import { siteConfig } from "@/lib/site-config";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-4 py-4 sm:gap-4 sm:px-5">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 header-row px-3.5 py-4 sm:gap-4 sm:px-5">
         <Link href="/" className="flex min-h-11 shrink-0 items-center" aria-label="ToteRunner home">
-          <Logo className="h-[1.625rem] w-auto sm:h-8" />
+          <Logo className="header-logo h-7 w-auto sm:h-8" />
         </Link>
 
         <nav className="hidden gap-5 text-sm font-medium text-ink/80 md:flex">
