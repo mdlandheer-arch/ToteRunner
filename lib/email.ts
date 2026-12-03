@@ -156,7 +156,7 @@ export async function sendOwnerNotification(b: BookingDetails): Promise<void> {
       replyTo: b.email,
       subject: `Reservation request: ${b.name}, ${fmtDate(b.deliveryDate)}`,
       html,
-    });
+    }, { idempotencyKey: `owner-${b.sessionId}` });
   } catch (err) {
     console.error("Failed to send owner notification:", err);
   }
@@ -242,7 +242,7 @@ export async function sendCustomerConfirmation(b: BookingDetails): Promise<void>
       subject,
       html,
       text,
-    });
+    }, { idempotencyKey: `customer-${b.sessionId}` });
   } catch (err) {
     console.error("Failed to send customer confirmation:", err);
   }

@@ -169,6 +169,9 @@ export default function BookingForm() {
   // the disabled button.
   const submittingRef = useRef(false);
   const skipRollRef = useRef<(() => void) | null>(null);
+  // One ID per booking attempt. A retry of the same submit reuses it, so the server
+  // and Resend can ignore the duplicate instead of sending two booking emails.
+  const requestIdRef = useRef("");
   const promoCheckingRef = useRef(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -438,10 +441,16 @@ export default function BookingForm() {
     try {
       const address = `${form.street}, ${form.city}, ${form.state} ${form.zip}`;
       const pickupAddress = `${form.pickupStreet}, ${form.pickupCity}, ${form.pickupState} ${form.pickupZip}`;
+      if (!requestIdRef.current) {
+        requestIdRef.current =
+          typeof crypto !== "undefined" && "randomUUID" in crypto
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      }
       const res = await fetch("/api/reserve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, address, pickupAddress, agreed, addOnQuantities: addOnQty, customTotes, promoCode: promo?.code ?? "" }),
+        body: JSON.stringify({ ...form, address, pickupAddress, agreed, addOnQuantities: addOnQty, customTotes, promoCode: promo?.code ?? "", requestId: requestIdRef.current }),
       });
       const data = await res.json();
       if (!res.ok) {

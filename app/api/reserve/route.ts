@@ -6,6 +6,10 @@ import { sendOwnerNotification, sendCustomerConfirmation, type BookingDetails } 
 import { findPromo, promoDiscount } from "@/lib/promo";
 import { promoCodes } from "@/lib/promo-codes";
 
+// Recently handled booking IDs. In-memory, so per server instance; Resend's
+// idempotency key (lib/email.ts) is the backstop across instances.
+const seenRequests = new Map<string, number>();
+
 // Reservation REQUEST endpoint — no payment is taken here.
 //
 // The customer submits their details, we email them a confirmation that we've
@@ -39,7 +43,7 @@ export async function POST(req: NextRequest) {
     const {
       packageId, addOnQuantities, name, email, phone,
       address, pickupAddress, agreed, zip, pickupZip,
-      deliveryDate, pickupDate, honeypot, notes, promoCode, customTotes,
+      deliveryDate, pickupDate, honeypot, notes, promoCode, customTotes, requestId,
     } = body;
 
     if (honeypot) {
@@ -172,7 +176,11 @@ export async function POST(req: NextRequest) {
       distanceMiles: distanceMiles !== null ? distanceMiles.toFixed(1) : "",
       amountTotal: estimate.toFixed(2),
       promoSummary: promoLine,
-      sessionId: `req-${Date.now()}`,
+      // Client-made ID for this booking attempt (see BookingForm). Reused on retries.
+      sessionId:
+        typeof requestId === "string" && /^[A-Za-z0-9-]{8,64}$/.test(requestId)
+          ? `req-${requestId}`
+          : `req-${Date.now()}`,
       rentalDays,
       extraDays,
       notes: typeof notes === "string" ? notes.slice(0, 2000).trim() : "",
@@ -182,6 +190,11 @@ export async function POST(req: NextRequest) {
     // failure must never make a submitted request look like it failed.
     // Requires a Resend-verified domain with FROM_EMAIL set to an address on
     // it; the shared resend.dev sender can only reach the account owner.
+    // Same request ID seen in the last 24h on this server: skip the emails, report success.
+    if (seenRequests.has(details.sessionId)) return NextResponse.json({ ok: true });
+    seenRequests.set(details.sessionId, Date.now());
+    for (const [k, t] of seenRequests) if (Date.now() - t > 86_400_000) seenRequests.delete(k);
+
     await Promise.all([
       sendOwnerNotification(details),
       sendCustomerConfirmation(details),
