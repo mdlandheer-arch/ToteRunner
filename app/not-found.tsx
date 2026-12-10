@@ -5,7 +5,7 @@ export const metadata = { title: "Page Not Found" };
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Header />
       <div className="mx-auto max-w-xl px-5 py-24 text-center">
         <p className="text-sm font-semibold text-crate">404</p>

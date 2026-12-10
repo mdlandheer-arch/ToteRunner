@@ -36,7 +36,8 @@ export default function DollyWipe() {
         s.style.color = k % 2 ? "#1F7A55" : "#14211C";
       }
     };
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+    // Ease-in-out: the dolly picks up speed, rolls, then slows to a stop, like being pushed.
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let raf = 0, visible = true, start = performance.now(), pausedAt = 0;
 
     const frame = (now: number) => {

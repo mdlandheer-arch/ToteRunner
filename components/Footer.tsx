@@ -62,6 +62,7 @@ export default function Footer() {
             <li><a href="/#how-it-works" className="inline-block py-3 hover:underline">How it works</a></li>
             <li><a href="/#pricing" className="inline-block py-3 hover:underline">Pricing</a></li>
             <li><a href="/#eco" className="inline-block py-3 hover:underline">Eco impact</a></li>
+            <li><Link href="/events" className="inline-block py-3 hover:underline">Weddings and events</Link></li>
             <li><Link href="/faq" className="inline-block py-3 hover:underline">FAQ</Link></li>
             <li><Link href="/realtor-referral" className="inline-block py-3 hover:underline">Realtor referral program</Link></li>
             <li><Link href="/rental-agreement" className="inline-block py-3 hover:underline">Rental agreement</Link></li>

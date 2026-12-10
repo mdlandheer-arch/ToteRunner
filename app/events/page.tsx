@@ -47,7 +47,7 @@ const faqs = [
 
 export default function EventsPage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Header />
 
       <section className="bg-tint-green">

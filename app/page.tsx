@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main id="main" tabIndex={-1} className="relative focus:outline-none">
       <LocalBusinessSchema />
       <Header />
       <Hero />

@@ -36,7 +36,7 @@ export default function ThankYouPage() {
   const tel = `tel:+1${siteConfig.phone.replace(/\D/g, "")}`;
 
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Header />
       <div className="mx-auto max-w-2xl px-5 py-16">
         <div aria-hidden="true" className="pop-in flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full border-2 border-crate/35">

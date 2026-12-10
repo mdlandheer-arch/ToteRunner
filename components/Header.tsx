@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import ReserveButton from "@/components/ReserveButton";
-import { siteConfig } from "@/lib/site-config";
+import PhoneMenu from "@/components/PhoneMenu";
 
 export default function Header() {
   return (
@@ -21,13 +21,7 @@ export default function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={`tel:+1${siteConfig.phone.replace(/\D/g, "")}`}
-            aria-label={`Call ${siteConfig.name} at ${siteConfig.phone}`}
-            className="inline-flex min-h-11 items-center rounded-md border border-crate px-3 py-2 sm:px-4 text-sm font-semibold text-crate hover:bg-crate hover:text-paper md:hidden"
-          >
-            Call
-          </a>
+          <PhoneMenu />
           <ReserveButton className="inline-flex min-h-11 shrink-0 items-center rounded-md bg-crate px-3 py-2 sm:px-4 text-sm font-semibold text-paper hover:bg-crate-dark btn-edge" />
         </div>
       </div>
