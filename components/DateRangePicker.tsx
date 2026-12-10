@@ -101,7 +101,6 @@ export default function DateRangePicker({ delivery, pickup, onChange, onClose, i
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
-        aria-invalid={invalid ? true : undefined}
         aria-describedby={describedBy}
         onClick={() => (open ? close(false) : setOpen(true))}
         className={`mt-1 flex min-h-11 w-full items-center justify-between gap-3 rounded-md border bg-white px-3 py-2 text-left text-base focus:border-crate sm:text-sm ${

@@ -56,7 +56,7 @@ export default function TermsPage() {
             charged an additional delivery fee of ${siteConfig.perMileFeeBeyondRadius.toFixed(2)} per
             mile beyond the free radius, estimated on your reservation request from the zip code you
             provide and confirmed before you pay. Submitting a reservation request does not charge you — once we confirm
-            availability we'll send payment details, and your dates are held when payment is received.
+            availability we&rsquo;ll send payment details, and your dates are held when payment is received.
             Custom packages include the same delivery, pickup, labels, and dollies as our standard
             packages, with the number of dollies set by the tote count.
           </p>
@@ -100,7 +100,7 @@ export default function TermsPage() {
 
           <h2>9. Cleanliness</h2>
           <p>
-            Totes are sanitized before delivery. Please return totes free of food debris, liquids, or
+            Totes are hand washed before delivery. Please return totes free of food debris, liquids, or
             hazardous residue. A ${damageFees.cleaning} cleaning fee may apply for totes returned in a
             condition requiring more than standard cleaning.
           </p>

@@ -6,10 +6,9 @@ import { siteConfig, packages } from "@/lib/site-config";
 //
 // Validate changes at https://search.google.com/test/rich-results
 //
-// TODO before launch: add your real street address under `address` below.
-// Google strongly favors businesses with a verifiable address, and you should
-// also claim your Google Business Profile at https://business.google.com —
-// that matters more for local ranking than anything on this page.
+// Address is city + zip only, on purpose: ToteRunner is a delivery business with no
+// storefront, so no street address is published. The Google Business Profile
+// (verified) carries the service area for local search.
 
 export function LocalBusinessSchema() {
   const schema = {

@@ -86,6 +86,20 @@ export async function POST(req: NextRequest) {
     if (!name || !email || !phone || !address || !zip || !deliveryDate || !pickupDate) {
       return NextResponse.json({ error: "Missing required booking details." }, { status: 400 });
     }
+    // Length caps: a normal entry is far shorter; this keeps pasted junk out of the emails.
+    const tooLong = (v: unknown, max: number) => typeof v !== "string" || v.length > max;
+    if (tooLong(name, 120) || tooLong(email, 200) || tooLong(phone, 40)) {
+      return NextResponse.json({ error: "One of your contact details is too long. Shorten it and try again." }, { status: 400 });
+    }
+    if ((typeof address === "string" ? address : JSON.stringify(address ?? "")).length > 300 ||
+        JSON.stringify(pickupAddress ?? "").length > 300) {
+      return NextResponse.json({ error: "That address is too long. Shorten it and try again.", field: "street" }, { status: 400 });
+    }
+    // Dates must be real YYYY-MM-DD days, pickup on or after delivery (same rule as the form).
+    const isDay = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(new Date(v).getTime());
+    if (!isDay(deliveryDate) || !isDay(pickupDate) || new Date(pickupDate).getTime() < new Date(deliveryDate).getTime()) {
+      return NextResponse.json({ error: "Pick a delivery day, then a pickup day on or after it.", field: "deliveryDate" }, { status: 400 });
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "That email looks incomplete. Use the format name@example.com.", field: "email" }, { status: 400 });
     }

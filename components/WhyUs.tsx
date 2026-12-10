@@ -37,7 +37,7 @@ export default function WhyUs() {
         <div className="mt-6 rounded-lg border border-line bg-white/70 p-6">
           <h3 className="font-bold text-ink">Clean every time</h3>
           <p className="mt-1 text-base text-ink/75">
-            We vacuum, sanitize and check every tote between rentals.
+            We hand wash and check every tote between rentals.
           </p>
         </div>
 

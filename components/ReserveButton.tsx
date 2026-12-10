@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 // Scrolls to the booking form and puts the cursor in the first field, so the
 // person can start typing instead of having to click again. On pages other
@@ -9,7 +9,6 @@ import { usePathname, useRouter } from "next/navigation";
 
 export default function ReserveButton({ className, label = "Request totes" }: { className?: string; label?: string }) {
   const pathname = usePathname();
-  const router = useRouter();
 
   function handleClick(e: React.MouseEvent) {
     if (pathname !== "/") {

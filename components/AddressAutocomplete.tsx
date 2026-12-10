@@ -32,9 +32,24 @@ type Props = {
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
 };
 
+// Just the slice of the Google Maps Places API this component touches.
+type AddressComponent = { types: string[]; short_name: string; long_name: string };
+type PlaceResult = { address_components?: AddressComponent[]; formatted_address?: string };
+type PlacesAutocomplete = { addListener: (event: string, handler: () => void) => void; getPlace: () => PlaceResult };
+type GoogleMapsGlobal = {
+  maps?: {
+    places?: {
+      Autocomplete: new (
+        input: HTMLInputElement,
+        opts: { types: string[]; componentRestrictions: { country: string }; fields: string[] }
+      ) => PlacesAutocomplete;
+    };
+  };
+};
+
 declare global {
   interface Window {
-    google?: any;
+    google?: GoogleMapsGlobal;
     __toterunnerMapsLoading?: Promise<void>;
   }
 }
@@ -77,10 +92,11 @@ export default function AddressAutocomplete({ value, onChange, onAddressSelected
 
         autocomplete.addListener("place_changed", () => {
           const place = autocomplete.getPlace();
-          if (!place?.address_components) return;
+          const components = place?.address_components;
+          if (!components) return;
 
           const get = (type: string, short = false) => {
-            const c = place.address_components.find((comp: any) => comp.types.includes(type));
+            const c = components.find((comp) => comp.types.includes(type));
             return c ? (short ? c.short_name : c.long_name) : "";
           };
 

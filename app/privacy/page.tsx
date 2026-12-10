@@ -32,9 +32,9 @@ export default function PrivacyPage() {
             <li><strong>Booking details:</strong> full name, email address, phone number, delivery
               address (street, city, state, zip), delivery and pickup dates, and package/add-on
               selections.</li>
-            <li><strong>Payment information:</strong> we don't collect payment through this website.
-              Once we confirm your reservation, we send payment details and arrange payment with you
-              directly. We don't store card or bank details on this website.</li>
+            <li><strong>Payment information:</strong> we don&rsquo;t collect payment through this website.
+              Once we confirm your reservation, we email you an invoice through Stripe, and you pay on
+              Stripe&rsquo;s secure page. We don&rsquo;t see or store your full card or bank details.</li>
             <li><strong>Address verification data:</strong> when you enter a zip code, we send it to a
               third-party zip-lookup service to confirm the city/state and estimate delivery distance.
               No account or persistent identifier is created with that service.</li>
@@ -61,6 +61,9 @@ export default function PrivacyPage() {
 
             <li><strong>Zippopotam.us (or successor address-verification provider)</strong> — receives
               only the zip code you enter, to verify it and estimate distance.</li>
+            <li><strong>Stripe</strong> — sends your invoice and processes your payment, so it receives
+              your name, email, and the invoice amount, plus the payment details you enter on its
+              page.</li>
             <li><strong>Google Analytics</strong> — receives anonymized usage data, only if you accept
               analytics cookies.</li>
             <li><strong>Resend</strong> — sends the reservation confirmation email to you and the

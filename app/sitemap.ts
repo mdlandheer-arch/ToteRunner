@@ -16,14 +16,14 @@ import { siteConfig, legalLastUpdated } from "@/lib/site-config";
  * Bump this when you make a real content change to the marketing pages —
  * new pricing, rewritten copy, a new section. Not for typo fixes or deploys.
  */
-const contentLastUpdated = "2026-11-14";
+const contentLastUpdated = "2026-12-09";
 
 /** The legal pages carry the same date customers see printed on them. */
 const legalLastUpdatedISO = new Date(legalLastUpdated).toISOString().split("T")[0];
 
 const routes: { path: string; lastModified: string }[] = [
-  { path: "", lastModified: "2026-11-14" },
-  { path: "/faq", lastModified: "2026-11-14" },
+  { path: "", lastModified: "2026-12-09" },
+  { path: "/faq", lastModified: "2026-12-09" },
   { path: "/realtor-referral", lastModified: contentLastUpdated },
   { path: "/events", lastModified: "2026-11-14" },
   { path: "/rental-agreement", lastModified: legalLastUpdatedISO },
