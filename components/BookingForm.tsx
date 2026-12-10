@@ -756,15 +756,16 @@ export default function BookingForm() {
                     onChange={() => setForm({ ...form, packageId: o.id })}
                     className="sr-only"
                   />
-                  {/* Border notch: a paper patch hides the square corner and a green path redraws the
-                      border bending around the tote. Coordinates are border-box px (2px border). */}
-                  <svg aria-hidden="true" className="pick-notch" viewBox="0 0 31 25" width="31" height="25">
-                    <rect width="31" height="25" fill="var(--tint-green)" />
-                    <path d="M2 25V23Q2 20 5 20H21.5Q24.5 20 24.5 17V5Q24.5 2 27.5 2H31V25Z" fill="#fff" />
-                    <path d="M1 25V23Q1 19 5 19H21.5Q25.5 19 25.5 15V5Q25.5 1 29.5 1H31" fill="none" stroke="var(--crate-green)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                  {/* Border notch: a patch in the section background hides the square corner and a green
+                      path redraws the border as one smooth scoop around the tote. Border-box px (2px border). */}
+                  <svg aria-hidden="true" className="pick-notch" viewBox="0 0 33 33" width="33" height="33">
+                    <rect width="33" height="33" fill="var(--tint-green)" />
+                    <path d="M2 33V26Q2 22.4 5.4 22.1A27.5 22.5 0 0 0 26.9 4.6Q27.4 2 30.5 2H33V33Z" fill="#fff" />
+                    <path d="M1 33V26Q1 21.4 5 21.1A26.5 21.5 0 0 0 25.9 4.5Q26.5 1 30.5 1H33" fill="none" stroke="var(--crate-green)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
                   </svg>
                   <span aria-hidden="true" className="pick-badge">
-                    <svg viewBox="0 0 70 70" className="h-[1.875rem] w-[1.875rem]">
+                    <span className="pick-lines"><i /><i /><i /></span>
+                    <svg viewBox="0 0 70 70" className="pick-tote h-[1.875rem] w-[1.875rem]">
                       <path d="M9,28L61,28Q64,28 63.25,30.9L58.25,50.1Q57.5,53 54.5,53L15.5,53Q12.5,53 11.75,50.1L6.75,30.9Q6,28 9,28Z" fill="#14211C" />
                       <path d="M17,33L53,33L51,46L19,46Z" fill="#1B2620" />
                       <rect x="3" y="18" width="64" height="10" rx="3" fill="#F5A524" />
