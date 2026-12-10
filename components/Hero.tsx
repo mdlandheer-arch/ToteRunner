@@ -11,11 +11,12 @@ export default function Hero() {
             <span className="typewrite">{siteConfig.tagline}</span>
           </p>
           <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] text-ink sm:text-5xl">
-            Stop buying boxes you&rsquo;ll just throw away.
+            Moving tote rental in {siteConfig.region}
           </h1>
           <p className="mt-5 max-w-md text-lg text-ink/70">
-            We drop off sturdy, stackable totes before your move and haul the empties away when
-            you&rsquo;re done. No tape, no cardboard mess, no landfill run.
+            <strong className="font-bold text-ink">Stop buying boxes you&rsquo;ll just throw away.</strong>{" "}
+            We drop off sturdy, stackable totes before your move and pick up the empties when
+            you&rsquo;re done.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ReserveButton
