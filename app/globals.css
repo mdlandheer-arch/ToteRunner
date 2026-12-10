@@ -144,7 +144,7 @@ details.card-edge[open] {
   border-bottom-color: color-mix(in srgb, var(--crate-green) 55%, var(--ink));
 }
 /* Selected package: a tote slides in from the left, leaning forward with speed lines, rocks back
-   upright as it stops, and the border bends into a smooth scoop around it. .pick-notch (filled with
+   upright as it stops. The border bends into a smooth scoop just ahead of the tote as it arrives. .pick-notch (filled with
    the booking section background) hides the square corner and redraws the border; it grows from the
    corner as the tote arrives. Unselecting resets instantly. */
 .pick-card:has(input:checked) { padding-left: 2.25rem; }
@@ -169,10 +169,11 @@ details.card-edge[open] {
 .pick-card:has(input:checked) .pick-notch { transform: none; }
 .pick-card:has(input:checked) .pick-badge { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .pick-card:has(input:checked) .pick-badge { animation: pick-slide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .pick-card:has(input:checked) .pick-tote { animation: pick-lean 0.6s ease-out both; }
-  .pick-card:has(input:checked) .pick-lines { animation: pick-lines 0.6s ease-out both; }
-  .pick-card:has(input:checked) .pick-notch { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.22s; }
+  .pick-card:has(input:checked) .pick-badge { animation: pick-slide 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+  .pick-card:has(input:checked) .pick-tote { animation: pick-lean 0.6s ease-out 0.04s both; }
+  .pick-card:has(input:checked) .pick-lines { animation: pick-lines 0.6s ease-out 0.04s both; }
+  /* The border bends just ahead of the tote: mostly open as the tote crosses the card edge. */
+  .pick-card:has(input:checked) .pick-notch { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.06s; }
 }
 @keyframes pick-slide {
   from { transform: translateX(-2.75rem); opacity: 0; }
