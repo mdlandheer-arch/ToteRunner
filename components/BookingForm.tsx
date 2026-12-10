@@ -734,7 +734,7 @@ export default function BookingForm() {
 
           <fieldset id="packageId">
             <legend className={labelClass}>Package</legend>
-            <div className="mt-2 grid gap-2">
+            <div className="mt-2 grid gap-3 pl-2">
               {[
                 ...packages.map((p) => ({ group: "Pick a size", id: p.id, name: p.name, detail: `${p.totes} totes, ${p.days} days`, price: `$${p.price}` })),
                 { group: "Something else", id: eventPackage.id, name: `${eventPackage.name} (weddings & events)`, detail: `${eventPackage.totes} totes, ${eventPackage.days} days`, price: `$${eventPackage.price}` },
@@ -746,7 +746,7 @@ export default function BookingForm() {
                   <p className={`text-xs font-semibold uppercase tracking-wide text-crate${i === 0 ? "" : " mt-2"}`}>{o.group}</p>
                 )}
                 <label
-                  className="pick-card card-edge flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md border border-line bg-white px-3 py-2"
+                  className="pick-card card-edge relative flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md border border-line bg-white px-3 py-2"
                 >
                   <input
                     type="radio"
@@ -756,6 +756,13 @@ export default function BookingForm() {
                     onChange={() => setForm({ ...form, packageId: o.id })}
                     className="sr-only"
                   />
+                  <span aria-hidden="true" className="pick-badge">
+                    <svg viewBox="0 0 70 70" className="h-[1.875rem] w-[1.875rem]">
+                      <path d="M9,28L61,28Q64,28 63.25,30.9L58.25,50.1Q57.5,53 54.5,53L15.5,53Q12.5,53 11.75,50.1L6.75,30.9Q6,28 9,28Z" fill="#14211C" />
+                      <path d="M17,33L53,33L51,46L19,46Z" fill="#1B2620" />
+                      <rect x="3" y="18" width="64" height="10" rx="3" fill="#F5A524" />
+                    </svg>
+                  </span>
                   <span>
                     <span className="block text-sm font-semibold text-ink">{o.name}</span>
                     <span className="block text-xs text-ink/70">{o.detail}</span>
