@@ -144,7 +144,7 @@ details.card-edge[open] {
   border-bottom-color: color-mix(in srgb, var(--crate-green) 55%, var(--ink));
 }
 /* Selected package: a tote slides in from the left, leaning forward with speed lines, rocks back
-   upright as it stops. The border bends into a smooth scoop just ahead of the tote as it arrives. .pick-notch (filled with
+   upright as it stops. The border bends to the tote's outline just ahead of the tote as it arrives. .pick-notch (filled with
    the booking section background) hides the square corner and redraws the border; it grows from the
    corner as the tote arrives. Unselecting resets instantly. */
 .pick-card:has(input:checked) { padding-left: 2.25rem; }

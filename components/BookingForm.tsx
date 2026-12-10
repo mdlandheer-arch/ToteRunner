@@ -757,11 +757,11 @@ export default function BookingForm() {
                     className="sr-only"
                   />
                   {/* Border notch: a patch in the section background hides the square corner and a green
-                      path redraws the border as one smooth scoop around the tote. Border-box px (2px border). */}
+                      path redraws the border following the tote: flat under its base, then angled up its tapered side. Border-box px (2px border). */}
                   <svg aria-hidden="true" className="pick-notch" viewBox="0 0 33 33" width="33" height="33">
                     <rect width="33" height="33" fill="var(--tint-green)" />
-                    <path d="M2 33V26Q2 22.4 5.4 22.1A27.5 22.5 0 0 0 26.9 4.6Q27.4 2 30.5 2H33V33Z" fill="#fff" />
-                    <path d="M1 33V26Q1 21.4 5 21.1A26.5 21.5 0 0 0 25.9 4.5Q26.5 1 30.5 1H33" fill="none" stroke="var(--crate-green)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                    <path d="M2 33V19.2Q2 18.2 3 18.2H18.2Q20.6 18.2 21 15.8L24.3 3.2Q24.6 2 26 2H33V33Z" fill="#fff" />
+                    <path d="M1 33V19.2Q1 17.2 3 17.2H18.2Q19.8 17.2 20.1 15.6L23.4 3Q23.9 1 26 1H33" fill="none" stroke="var(--crate-green)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
                   </svg>
                   <span aria-hidden="true" className="pick-badge">
                     <span className="pick-lines"><i /><i /><i /></span>
