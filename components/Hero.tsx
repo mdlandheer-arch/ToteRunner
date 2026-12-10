@@ -25,7 +25,7 @@ export default function Hero() {
             />
             <a
               href="#pricing"
-              className="rounded-md border border-ink/20 px-6 py-3 font-semibold text-ink hover:bg-ink/5"
+              className="inline-flex items-center justify-center rounded-md border border-ink/20 px-7 py-4 text-lg font-semibold text-ink hover:bg-ink/5"
             >
               See pricing
             </a>
