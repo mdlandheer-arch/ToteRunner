@@ -52,8 +52,11 @@ export default function PhoneMenu() {
         onClick={() => setOpen((o) => !o)}
         className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-crate text-crate hover:bg-crate hover:text-paper"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[1.375rem] w-[1.375rem]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className={`menu-icon h-[1.375rem] w-[1.375rem] overflow-visible${open ? " is-open" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          {/* Three lines that fold into an X (see .menu-icon in globals.css). */}
+          <path className="menu-l1" d="M4 7h16" />
+          <path className="menu-l2" d="M4 12h16" />
+          <path className="menu-l3" d="M4 17h16" />
         </svg>
       </button>
       {open && (

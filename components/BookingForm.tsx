@@ -1,6 +1,7 @@
 "use client";
 
 import RollNumber from "@/components/RollNumber";
+import CountUp from "@/components/CountUp";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { packages, bookablePackages, eventPackage, addOns, siteConfig, customPackage } from "@/lib/site-config";
@@ -1000,7 +1001,7 @@ export default function BookingForm() {
                   {promoSavings > 0 && (
                     <span className="mr-2 text-sm text-ink/70 line-through">${subtotalBeforePromo.toFixed(2)}</span>
                   )}
-                  <span key={estimatedTotal} className="total-flash rounded px-1 text-2xl font-extrabold text-ink">${estimatedTotal.toFixed(2)}</span>
+                  <CountUp value={estimatedTotal} className="rounded px-1 text-2xl font-extrabold tabular-nums text-ink" />
                 </span>
               </div>
             )}

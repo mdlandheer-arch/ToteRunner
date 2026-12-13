@@ -143,8 +143,7 @@ export default function EventsPage() {
               <details key={f.q} className="card-edge group rounded-lg border border-line bg-white px-4 py-2">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-medium text-ink">
                   {f.q}
-                  <span aria-hidden="true" className="ml-4 text-crate group-open:hidden">+</span>
-            <span aria-hidden="true" className="ml-4 hidden text-crate group-open:inline">&minus;</span>
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="faq-icon ml-4 h-4 w-4 shrink-0 text-crate" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 8h10" /><path className="faq-v" d="M8 3v10" /></svg>
                 </summary>
                 <p className="mt-3 text-base text-ink/75">{f.a}</p>
               </details>
