@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Counts from the previous amount to the new one (about 0.45s, ease-out), in place of
+// Counts from the previous amount to the new one (about 0.3s, ease-out), in place of
 // the old yellow flash. Screen readers get only the final amount. Reduced motion: jumps.
 export default function CountUp({ value, className = "" }: { value: number; className?: string }) {
   const [shown, setShown] = useState(value);
@@ -19,7 +19,7 @@ export default function CountUp({ value, className = "" }: { value: number; clas
     }
     const t0 = performance.now();
     const tick = (now: number) => {
-      const k = Math.min(1, (now - t0) / 450);
+      const k = Math.min(1, (now - t0) / 300);
       const e = 1 - Math.pow(1 - k, 3);
       setShown(k < 1 ? start + (value - start) * e : value);
       if (k < 1) raf.current = requestAnimationFrame(tick);

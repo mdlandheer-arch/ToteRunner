@@ -62,7 +62,7 @@ export default function PillGroup({
       }
       anim.current?.cancel();
       anim.current = el.animate([frame(a), { ...mid, offset: 0.42, easing: spring }, frame(z)], {
-        duration: 480,
+        duration: 320,
         easing: "cubic-bezier(0.4, 0, 0.2, 1)",
       });
     }
