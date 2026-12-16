@@ -402,10 +402,17 @@ export default function BookingForm() {
   const showProgress = !submitted && (sectionsDone > 0 && (Object.values(touched).some(Boolean) || form.name !== "" || form.email !== "" || form.phone !== "" || form.street !== "" || form.zip !== "" || form.deliveryDate !== ""));
 
   // Props every validated control shares: red state, screen-reader link to its message, mark touched on blur.
+  // Leaving a field EMPTY doesn't mark it touched: otherwise tapping "Request totes" (which
+  // focuses Full name) and then tapping anywhere else shows "Enter your full name" before the
+  // person has typed anything. Empty required fields still get flagged on the first submit.
   const fp = (name: string) => ({
     "aria-invalid": errors[name] ? (true as const) : undefined,
     "aria-describedby": errors[name] ? `${name}-error` : undefined,
-    onBlur: () => setTouched((t) => (t[name] ? t : { ...t, [name]: true })),
+    onBlur: (e: React.FocusEvent<HTMLElement>) => {
+      const v = (e.currentTarget as HTMLInputElement).value;
+      if (typeof v === "string" && v.trim() === "") return;
+      setTouched((t) => (t[name] ? t : { ...t, [name]: true }));
+    },
   });
   const cls = (name: string, extra = "") =>
     `${inputClass}${extra}${errors[name] ? " border-red-600! bg-red-50/40" : ""}`;
