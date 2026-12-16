@@ -60,7 +60,7 @@ export default function PhoneMenu() {
         </svg>
       </button>
       {open && (
-        <nav id="phone-menu" aria-label="Site" className="absolute inset-x-0 top-full border-b border-line bg-paper px-4 pb-4 pt-2">
+        <nav id="phone-menu" aria-label="Site" className="menu-grow absolute inset-x-0 top-full border-b border-line bg-paper px-4 pb-4 pt-2">
           <a
             href={`tel:+1${siteConfig.phone.replace(/\D/g, "")}`}
             onClick={() => setOpen(false)}

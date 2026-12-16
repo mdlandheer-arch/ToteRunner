@@ -489,3 +489,12 @@ details[open] .faq-icon .faq-v { transform: scaleY(0); }
   transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease-out;
 }
 .spot-on .spot-line[data-state="done"]::after { transform: none; }
+
+/* Phone menu panel grows out of the menu button (top-right) instead of just appearing. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-grow { animation: menu-grow 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes menu-grow {
+  from { clip-path: inset(0 0 100% 75%); opacity: 0.6; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
